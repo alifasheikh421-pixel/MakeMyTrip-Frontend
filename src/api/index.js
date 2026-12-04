@@ -32,7 +32,6 @@ export const signup = async (name, email, password) => {
 // ==========================================
 export const getFlights = async (from, to) => {
   try {
-    // Added /search to match the Java backend
     const url = `${BACKEND_URL}/api/flights/search?from=${from}&to=${to}`;
     const res = await axios.get(url);
     return res.data;
@@ -42,17 +41,52 @@ export const getFlights = async (from, to) => {
   }
 };
 
+export const addFlight = async (flightData) => {
+  try {
+    const url = `${BACKEND_URL}/api/flights`;
+    const res = await axios.post(url, flightData);
+    return res.data;
+  } catch (error) {
+    console.error("Error adding flight:", error);
+    throw error;
+  }
+};
+
 // ==========================================
 // HOTELS
 // ==========================================
 export const getHotels = async (city) => {
   try {
-    // Added /search to match the Java backend
     const url = `${BACKEND_URL}/api/hotels/search?city=${city}`;
     const res = await axios.get(url);
     return res.data;
   } catch (error) {
     console.error("Error fetching hotels:", error);
+    throw error;
+  }
+};
+
+export const addHotel = async (hotelData) => {
+  try {
+    const url = `${BACKEND_URL}/api/hotels`;
+    const res = await axios.post(url, hotelData);
+    return res.data;
+  } catch (error) {
+    console.error("Error adding hotel:", error);
+    throw error;
+  }
+};
+
+// ==========================================
+// BOOKINGS
+// ==========================================
+export const createBooking = async (bookingData) => {
+  try {
+    const url = `${BACKEND_URL}/api/bookings`;
+    const res = await axios.post(url, bookingData);
+    return res.data;
+  } catch (error) {
+    console.error("Error creating booking:", error);
     throw error;
   }
 };
