@@ -1,70 +1,75 @@
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
 } from "@/components/ui/table";
 import { Button } from "../ui/button";
 import { useEffect, useState } from "react";
-import { gethotels } from "@/api";
+import { getHotels } from "@/api";
 import { Loader } from "lucide-react";
 
 const HotelList = ({ onSelect }: any) => {
-  const [hotel, sethotel] = useState<any[]>([]);
-  const [loading, setloading] = useState(true);
-  useEffect(() => {
-    const fetchhotel = async () => {
-      try {
-        const data = await gethotels();
-        console.log(data);
-        sethotel(data);
-      } catch (error) {
-        console.error(false);
-      } finally {
-        setloading(false);
-      }
-    };
-    fetchhotel();
-  }, []);
- if (loading) {
-    return <Loader />;
-  }
-  return (
-    <div>
-      <h3 className="text-lg font-semibold mb-2">Hotel List</h3>
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Hotel Name</TableHead>
-            <TableHead>Location</TableHead>
-            <TableHead>Price Per Night</TableHead>
-            <TableHead>Available Rooms</TableHead>
-            <TableHead>Action</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {hotel.length > 0 ? (
-            hotel.map((hotel: any) => (
-              <TableRow key={hotel._id}>
-                <TableCell>{hotel.hotelName}</TableCell>
-                <TableCell>{hotel.location}</TableCell>
-                <TableCell>{hotel.pricePerNight}</TableCell>
-                <TableCell>{hotel.availableRooms}</TableCell>
-              <TableCell>
-                <Button onClick={() => onSelect(hotel)}>Edit</Button>
-              </TableCell>
-            </TableRow>
-          ))
-         ) : (
-            <TableRow>
-              <TableCell>No data</TableCell>
-            </TableRow>
-          )}
-        </TableBody>
-      </Table>
-    </div>
-  );
+    const [hotel, sethotel] = useState<any[]>([]);
+    const [loading, setloading] = useState(true);
+
+    useEffect(() => {
+        const fetchhotel = async () => {
+            try {
+                // Changed gethotels() to getHotels() and passed a city
+                const data = await getHotels("Mumbai");
+                console.log(data);
+                sethotel(data);
+            } catch (error) {
+                console.error("Error fetching hotels:", error);
+            } finally {
+                setloading(false);
+            }
+        };
+        fetchhotel();
+    }, []);
+
+    if (loading) {
+        return <Loader />;
+    }
+
+    return (
+        <div>
+            <h3 className="text-lg font-semibold mb-2">Hotel List</h3>
+            <Table>
+                <TableHeader>
+                    <TableRow>
+                        <TableHead>Hotel Name</TableHead>
+                        <TableHead>Location</TableHead>
+                        <TableHead>Price Per Night</TableHead>
+                        <TableHead>Available Rooms</TableHead>
+                        <TableHead>Action</TableHead>
+                    </TableRow>
+                </TableHeader>
+                <TableBody>
+                    {hotel.length > 0 ? (
+                        hotel.map((h: any) => (
+                            <TableRow key={h._id || h.id}>
+                                <TableCell>{h.name || h.hotelName}</TableCell>
+                                <TableCell>{h.city || h.location}</TableCell>
+                                <TableCell>${h.pricePerNight}</TableCell>
+                                <TableCell>{h.availableRooms}</TableCell>
+                                <TableCell>
+                                    <Button onClick={() => onSelect(h)}>Edit</Button>
+                                </TableCell>
+                            </TableRow>
+                        ))
+                    ) : (
+                        <TableRow>
+                            <TableCell colSpan={5} className="text-center">No data</TableCell>
+                        </TableRow>
+                    )}
+                </TableBody>
+            </Table>
+        </div>
+    );
 };
- export default HotelList;
+
+export default HotelList;

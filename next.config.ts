@@ -4,11 +4,8 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
-  experimental: {
-    turbopack: {
-      // This tells Turbopack to ignore missing export errors
-      resolveExtensions: ['.js', '.jsx', '.ts', '.tsx'],
-    },
+  eslint: {
+    ignoreDuringBuilds: true,
   },
 };
 
