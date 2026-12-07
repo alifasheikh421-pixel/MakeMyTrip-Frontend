@@ -2,8 +2,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import { Search, Plane, Building2, MapPin, Calendar, Users, Umbrella, Train, Bus, Car, CreditCard, Shield } from "lucide-react";
 
-const BACKEND_URL = "http://localhost:8081";
-
+const BACKEND_URL = "https://makemytrip-travel-booking-system-2p9o.onrender.com";
 export default function Home() {
     const [activeTab, setActiveTab] = useState("Flights");
     const [from, setFrom] = useState("");
